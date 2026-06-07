@@ -1,0 +1,39 @@
+{
+  "name": "aaos-init",
+  "version": "1.0.0",
+  "description": "Initialize the Autonomous Agentic Operating System (AAOS) — 104 AI agents, 11 layers, 9 quality gates — in any project directory. Project Olympus for Antigravity IDE.",
+  "bin": {
+    "aaos": "./bin/aaos.js",
+    "aaos-init": "./bin/aaos.js"
+  },
+  "files": [
+    "bin/",
+    "templates/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "aaos",
+    "agentic",
+    "ai",
+    "orchestration",
+    "antigravity",
+    "multi-agent",
+    "crewai",
+    "mcp",
+    "ai-coding",
+    "project-scaffolding",
+    "autonomous",
+    "project-olympus"
+  ],
+  "author": "Project Olympus",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "homepage": "",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
