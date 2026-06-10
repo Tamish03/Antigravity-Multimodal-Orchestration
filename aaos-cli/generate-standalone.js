@@ -1,7 +1,7 @@
 /**
  * AAOS Self-Contained Script Generator
  * 
- * Reads all 36 .antigravity-ai files, compresses them with gzip+base64,
+ * Reads all 7 .antigravity-ai files, compresses them with gzip+base64,
  * and embeds them into a single portable aaos-init.js that anyone can run.
  */
 
@@ -42,13 +42,13 @@ const script = `#!/usr/bin/env node
  * Self-contained. No dependencies. No npm needed.
  * Run: node aaos-init.js
  * 
- * Project Olympus V1.0 | 4 Roles | 8-Step Pipeline | 6 Core Files
+ * Project Olympus V1.0 | 4 Roles | 8-Step Pipeline | 7 Core Files
  */
 const fs=require('fs'),path=require('path'),zlib=require('zlib');
 const B='\\x1b[1m',D='\\x1b[2m',R='\\x1b[0m',G='\\x1b[32m',C='\\x1b[36m',Y='\\x1b[33m',RE='\\x1b[31m',W='\\x1b[97m',BG='\\x1b[44m',M='\\x1b[35m';
-function banner(){console.log('');console.log(C+B+'  ╔═══════════════════════════════════════════════════════════╗'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ║   '+W+BG+' ▲ AAOS — Autonomous Agentic Operating System '+R+C+B+'        ║'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ║   '+R+D+'Project Olympus • Antigravity IDE'+R+C+B+'                      ║'+R);console.log(C+B+'  ║   '+R+D+'4 Roles • 8-Step Pipeline • 6 Core Files'+R+C+B+'               ║'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ╚═══════════════════════════════════════════════════════════╝'+R);console.log('');}
+function banner(){console.log('');console.log(C+B+'  ╔═══════════════════════════════════════════════════════════╗'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ║   '+W+BG+' ▲ AAOS — Autonomous Agentic Operating System '+R+C+B+'        ║'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ║   '+R+D+'Project Olympus • Antigravity IDE'+R+C+B+'                      ║'+R);console.log(C+B+'  ║   '+R+D+'4 Roles • 8-Step Pipeline • 7 Core Files'+R+C+B+'               ║'+R);console.log(C+B+'  ║                                                           ║'+R);console.log(C+B+'  ╚═══════════════════════════════════════════════════════════╝'+R);console.log('');}
 const FILES=${payloadJSON};
-const PHASES={'SYSTEM_PROMPT.md':'⚖️  Master Core Directives','ACTIVATION_PROMPT.md':'⚖️  Master Core Directives','CONSTITUTION.md':'⚖️  Master Core Directives','ORCHESTRATION.md':'🎯 Execution & Workspace Integrity','MEMORY.md':'🎯 Execution & Workspace Integrity','WORKSPACE_CONSISTENCY.md':'🎯 Execution & Workspace Integrity'};
+const PHASES={'SYSTEM_PROMPT.md':'⚖️  Master Core Directives','ACTIVATION_PROMPT.md':'⚖️  Master Core Directives','CONSTITUTION.md':'⚖️  Master Core Directives','ORCHESTRATION.md':'🎯 Execution & Workspace Integrity','MEMORY.md':'🎯 Execution & Workspace Integrity','WORKSPACE_CONSISTENCY.md':'🎯 Execution & Workspace Integrity','KNOWLEDGE.md':'🎯 Execution & Workspace Integrity'};
 function main(){
 const args=process.argv.slice(2),flags=args.filter(a=>a.startsWith('--')),pos=args.filter(a=>!a.startsWith('--'));
 if(flags.includes('--help')||flags.includes('-h')){banner();console.log(B+'Usage:'+R);console.log('  '+C+'node aaos-init.js'+R+'              Initialize in current directory');console.log('  '+C+'node aaos-init.js ./myapp'+R+'      Initialize in ./myapp');console.log('  '+C+'node aaos-init.js --list'+R+'       List all files');console.log('  '+C+'node aaos-init.js --check'+R+'      Check if initialized');console.log('  '+C+'node aaos-init.js --force'+R+'      Overwrite existing');console.log('  '+C+'node aaos-init.js --verbose'+R+'    Show file sizes');console.log('');return;}
@@ -80,9 +80,30 @@ for(const [fn,content] of Object.entries(mfs)){
     console.log('    '+G+'✔'+R+' .antigravity-ai/MEMORY/'+fn+' (exists)');
   }
 }
+console.log('\\n  '+B+'🧠 Karpathy-style LLM Knowledge Layer'+R);
+const kd=path.join(ad,'KNOWLEDGE');if(!fs.existsSync(kd))fs.mkdirSync(kd,{recursive:true});
+const sds=['concepts','decisions','patterns','lessons','research','sources'];
+for(const sd of sds){
+  const sdp=path.join(kd,sd);if(!fs.existsSync(sdp))fs.mkdirSync(sdp,{recursive:true});
+  const gkp=path.join(sdp,'.gitkeep');if(!fs.existsSync(gkp)||force)fs.writeFileSync(gkp,'','utf-8');
+}
+const kfs={
+  'index.md': '# KNOWLEDGE INDEX\\n\\n> Last updated: 2026-06-10\\n\\n---\\n\\n## Concepts\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Knowledge compounds as projects are completed |\\n\\n## Decisions\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Long-term architecture decisions and rationale |\\n\\n## Patterns\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Reusable implementation patterns and templates |\\n\\n## Lessons\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Distilled learnings and cognitive retrospectives |\\n\\n## Research\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Deep research findings and domain analysis |\\n\\n## Sources\\n\\n| Page | Summary |\\n|------|---------|\\n| *(No entries yet)* | Reference bibliography and external citations |\\n',
+  'log.md': '# KNOWLEDGE LOG\\n\\n> Append-only chronological timeline of knowledge events.\\n\\n---\\n\\n## 2026-06-10\\n\\n- [INIT] Knowledge layer initialized — Karpathy-style LLM Wiki for Project Olympus V1.0\\n'
+};
+for(const [fn,content] of Object.entries(kfs)){
+  const fp=path.join(kd,fn);
+  if(!fs.existsSync(fp)||force){
+    fs.writeFileSync(fp,content,'utf-8');
+    console.log('    '+G+'✔'+R+' .antigravity-ai/KNOWLEDGE/'+fn+' (initialized)');
+  }else{
+    console.log('    '+G+'✔'+R+' .antigravity-ai/KNOWLEDGE/'+fn+' (exists)');
+  }
+}
 console.log('');console.log(C+B+'  ═══════════════════════════════════════════════════════'+R);console.log(G+B+'  ✔ AAOS Initialized Successfully!'+R);console.log(C+B+'  ═══════════════════════════════════════════════════════'+R);console.log('');
 console.log('  '+B+'Files created:'+R+'    '+G+copied+R+' / '+Object.keys(FILES).length);
 console.log('  '+B+'Memory files:'+R+'     '+G+'4 JSON logs'+R);
+console.log('  '+B+'Knowledge files:'+R+'  '+G+'2 seed files, 6 subdirectories'+R);
 console.log('  '+B+'Location:'+R+'         '+C+ad+R);
 console.log('');
 console.log('  '+B+'Next steps:'+R);

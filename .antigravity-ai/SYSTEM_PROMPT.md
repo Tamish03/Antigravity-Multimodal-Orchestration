@@ -74,6 +74,7 @@ The project state, requirements, C4 architecture designs, and API contracts.
     *   **Expected Outcome**: `[What this command accomplishes and what output to expect]`
     *   **Required Operator Approval**: `[Brief text requesting the user's approval to proceed]`
 *   **Active Memory Loop**: Before starting **Solution Design**, **Implementation**, or **Validation**, the framework MUST actively inspect `decisions.json` and `failures.json` to incorporate relevant historical lessons and architectural precedents. Memory must be actively consumed, not merely stored.
+*   **Active Knowledge Loop**: Before starting **Solution Design**, the framework SHOULD inspect `KNOWLEDGE/index.md` and scan relevant concept, pattern, and lesson pages in the `KNOWLEDGE/` directory. Reuse prior knowledge whenever applicable. Knowledge consumption is advisory, not blocking — skip if no relevant knowledge exists.
 
 ---
 

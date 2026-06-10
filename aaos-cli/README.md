@@ -2,7 +2,7 @@
 
 **Initialize the Autonomous Agentic Operating System in any project.**
 
-> Scaffold the 6 core specification files of Project Olympus V1.0 into your project directory with a single command.
+> Scaffold the 7 core specification files of Project Olympus V1.0 into your project directory with a single command.
 
 ---
 
@@ -25,7 +25,7 @@ That's it. Your project now has a `.antigravity-ai/` directory with the complete
 
 ## What Gets Installed
 
-The command creates a `.antigravity-ai/` directory containing **6 core specification files** (~20KB total):
+The command creates a `.antigravity-ai/` directory containing **7 core specification files** (~32KB total):
 
 | File | Type | Description |
 |------|------|-------------|
@@ -35,12 +35,19 @@ The command creates a `.antigravity-ai/` directory containing **6 core specifica
 | `ORCHESTRATION.md` | 🎯 Execution | Governs the 8-step pipeline and the three execution modes (Fast, Standard, Agency). |
 | `MEMORY.md` | 🎯 Execution | Governs local JSON workspace memory, token optimizations, and lazy loading. |
 | `WORKSPACE_CONSISTENCY.md` | 🎯 Execution | Validates import paths, database-to-API interface contracts, and type consistency. |
+| `KNOWLEDGE.md` | 🎯 Execution | Governs the advisory Karpathy-style LLM Knowledge Layer and wiki operational guidelines. |
 
 Plus **4 local JSON memory files** under `.antigravity-ai/MEMORY/`:
 *   `tasks.json`: Active task status, current step, and checklists.
 *   `decisions.json`: Architectural decisions log (ADRs).
 *   `failures.json`: Compiler/test failure logs.
 *   `successes.json`: Validated code patterns and components.
+
+Plus **2 knowledge seed files and 6 subdirectories** under `.antigravity-ai/KNOWLEDGE/`:
+*   `index.md`: The master catalog indexing concepts, decisions, patterns, lessons, research, and sources.
+*   `log.md`: Chronological log tracking knowledge initialization and updates.
+*   `concepts/`, `decisions/`, `patterns/`, `lessons/`, `research/`, `sources/` (each tracked with `.gitkeep`).
+
 
 ---
 
@@ -50,7 +57,7 @@ Plus **4 local JSON memory files** under `.antigravity-ai/MEMORY/`:
 npx aaos-init              # Initialize in current directory
 npx aaos-init ./path       # Initialize in specific directory
 npx aaos-init --help       # Show help
-npx aaos-init --list       # List all 6 AAOS files
+npx aaos-init --list       # List all 7 AAOS files
 npx aaos-init --check      # Check if already initialized
 npx aaos-init --force      # Overwrite existing installation
 npx aaos-init --verbose    # Show file sizes during install
@@ -80,6 +87,7 @@ Start by reading these files in this exact order:
 4. .antigravity-ai/ORCHESTRATION.md
 5. .antigravity-ai/MEMORY.md
 6. .antigravity-ai/WORKSPACE_CONSISTENCY.md
+7. .antigravity-ai/KNOWLEDGE.md
 
 CONFIRM YOU HAVE LOADED THE AAOS by responding with:
 - "AAOS COGNITIVE AGENCY V1.0 ONLINE"

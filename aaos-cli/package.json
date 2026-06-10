@@ -1,7 +1,7 @@
 {
   "name": "aaos-init",
   "version": "1.0.0",
-  "description": "Initialize the Autonomous Agentic Operating System (AAOS) — 104 AI agents, 11 layers, 9 quality gates — in any project directory. Project Olympus for Antigravity IDE.",
+  "description": "Initialize the Autonomous Agentic Operating System (AAOS) — 4 roles, 8-step pipeline, 7 core files — in any project directory. Project Olympus for Antigravity IDE.",
   "bin": {
     "aaos": "./bin/aaos.js",
     "aaos-init": "./bin/aaos.js"

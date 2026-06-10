@@ -35,14 +35,14 @@ function printBanner() {
   console.log(`${CYAN}${BOLD}  ║   ${WHITE}${BG_BLUE} ▲ AAOS — Autonomous Agentic Operating System ${RESET}${CYAN}${BOLD}        ║${RESET}`);
   console.log(`${CYAN}${BOLD}  ║                                                           ║${RESET}`);
   console.log(`${CYAN}${BOLD}  ║   ${RESET}${DIM}Project Olympus • Antigravity IDE${RESET}${CYAN}${BOLD}                      ║${RESET}`);
-  console.log(`${CYAN}${BOLD}  ║   ${RESET}${DIM}4 Roles • 8-Step Pipeline • 6 Core Files${RESET}${CYAN}${BOLD}               ║${RESET}`);
+  console.log(`${CYAN}${BOLD}  ║   ${RESET}${DIM}4 Roles • 8-Step Pipeline • 7 Core Files${RESET}${CYAN}${BOLD}               ║${RESET}`);
   console.log(`${CYAN}${BOLD}  ║                                                           ║${RESET}`);
   console.log(`${CYAN}${BOLD}  ╚═══════════════════════════════════════════════════════════╝${RESET}`);
   console.log('');
 }
 
 // ─── File Registry ─────────────────────────────────────────────────────────
-// The 6 Core AAOS specification files for Cognitive Agency V1.0
+// The 7 Core AAOS specification files for Cognitive Agency V1.0
 const AAOS_FILES = {
   // Phase 1 — Master Core Directives
   'SYSTEM_PROMPT.md': 'phase1',
@@ -53,6 +53,7 @@ const AAOS_FILES = {
   'ORCHESTRATION.md': 'phase2',
   'MEMORY.md': 'phase2',
   'WORKSPACE_CONSISTENCY.md': 'phase2',
+  'KNOWLEDGE.md': 'phase2',
 };
 
 const PHASE_LABELS = {
@@ -208,6 +209,101 @@ function init(targetDir, options = {}) {
     errorCount++;
   }
 
+  // Also create the KNOWLEDGE directory and files
+  const knowledgeDir = path.join(aaosDir, 'KNOWLEDGE');
+  console.log(`\n  ${BOLD}🧠 Karpathy-style LLM Knowledge Layer${RESET}`);
+  
+  try {
+    if (!fs.existsSync(knowledgeDir)) {
+      fs.mkdirSync(knowledgeDir, { recursive: true });
+    }
+
+    // Subdirectories to create with .gitkeep
+    const subdirs = ['concepts', 'decisions', 'patterns', 'lessons', 'research', 'sources'];
+    for (const subdir of subdirs) {
+      const subDirPath = path.join(knowledgeDir, subdir);
+      if (!fs.existsSync(subDirPath)) {
+        fs.mkdirSync(subDirPath, { recursive: true });
+      }
+      const gitkeepPath = path.join(subDirPath, '.gitkeep');
+      if (!fs.existsSync(gitkeepPath) || options.force) {
+        fs.writeFileSync(gitkeepPath, '', 'utf-8');
+      }
+    }
+
+    const indexContent = `# KNOWLEDGE INDEX
+
+> Last updated: 2026-06-10
+
+---
+
+## Concepts
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Knowledge compounds as projects are completed |
+
+## Decisions
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Long-term architecture decisions and rationale |
+
+## Patterns
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Reusable implementation patterns and templates |
+
+## Lessons
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Distilled learnings and cognitive retrospectives |
+
+## Research
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Deep research findings and domain analysis |
+
+## Sources
+
+| Page | Summary |
+|------|---------|
+| *(No entries yet)* | Reference bibliography and external citations |
+`;
+
+    const logContent = `# KNOWLEDGE LOG
+
+> Append-only chronological timeline of knowledge events.
+
+---
+
+## 2026-06-10
+
+- [INIT] Knowledge layer initialized — Karpathy-style LLM Wiki for Project Olympus V1.0
+`;
+
+    const knowledgeFiles = {
+      'index.md': indexContent,
+      'log.md': logContent,
+    };
+
+    for (const [filename, content] of Object.entries(knowledgeFiles)) {
+      const filePath = path.join(knowledgeDir, filename);
+      if (!fs.existsSync(filePath) || options.force) {
+        fs.writeFileSync(filePath, content, 'utf-8');
+        console.log(`    ${GREEN}✔${RESET} .antigravity-ai/KNOWLEDGE/${filename} (initialized)`);
+      } else {
+        console.log(`    ${GREEN}✔${RESET} .antigravity-ai/KNOWLEDGE/${filename} (exists)`);
+      }
+    }
+  } catch (err) {
+    console.log(`    ${RED}✖${RESET} Knowledge initialization failed: ${err.message}`);
+    errorCount++;
+  }
+
   // Summary
   console.log('');
   console.log(`${CYAN}${BOLD}  ═══════════════════════════════════════════════════════${RESET}`);
@@ -219,6 +315,7 @@ function init(targetDir, options = {}) {
     console.log(`  ${BOLD}Errors:${RESET}           ${RED}${errorCount}${RESET}`);
   }
   console.log(`  ${BOLD}Memory files:${RESET}     ${GREEN}4 JSON logs${RESET}`);
+  console.log(`  ${BOLD}Knowledge files:${RESET}  ${GREEN}2 seed files, 6 subdirectories${RESET}`);
   console.log(`  ${BOLD}Location:${RESET}         ${CYAN}${aaosDir}${RESET}`);
   console.log('');
   console.log(`  ${BOLD}Next steps:${RESET}`);
