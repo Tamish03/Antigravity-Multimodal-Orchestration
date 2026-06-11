@@ -80,17 +80,20 @@ graph TD
     C_Sys -->|Instantiates| R_Dev
     C_Sys -->|Instantiates| R_QA
 
-    %% 5. KARPATHY HARDENING LAYER
-    subgraph KarpathyLayer ["🚀 KARPATHY HARDENING LAYER"]
+    %% 5. ELITE HARDENING & REASONING LAYER
+    subgraph KarpathyLayer ["🚀 ELITE HARDENING & REASONING LAYER"]
         K_Think["Think Before Coding"]
         K_Simple["Simplicity First"]
         K_Surg["Surgical Changes"]
         K_Goal["Goal-Driven Execution"]
         K_Qual["Quality Over Theater"]
         K_Elite["Elite Delivery Standards"]
+        K_Evidence["Evidence-First Principle"]
+        K_Uncertainty["Uncertainty Management"]
+        K_PE_Review["Principal Engineer Self-Review"]
     end
     class KarpathyLayer karpathy;
-    class K_Think,K_Simple,K_Surg,K_Goal,K_Qual,K_Elite karpathy;
+    class K_Think,K_Simple,K_Surg,K_Goal,K_Qual,K_Elite,K_Evidence,K_Uncertainty,K_PE_Review karpathy;
 
     R_Prod & R_Arch & R_Dev & R_QA -.->|Guided By| KarpathyLayer
 
@@ -134,16 +137,18 @@ graph TD
         Mem_Decs["decisions.json<br/>(Architecture Decisions Log)"]
         Mem_Fails["failures.json<br/>(Mistakes & Compile Errors)"]
         Mem_Succ["successes.json<br/>(Reusable Success Patterns)"]
+        Mem_Promo["Knowledge Promotion Protocol<br/>(20-Entry Cap Guard)"]
     end
     class MemoryLayer memory;
-    class Mem_Tasks,Mem_Decs,Mem_Fails,Mem_Succ memory;
+    class Mem_Tasks,Mem_Decs,Mem_Fails,Mem_Succ,Mem_Promo memory;
 
     E_3 & E_5 & E_6 <-->|Read / Write State| MemoryLayer
 
     %% 9. LLM WIKI KNOWLEDGE LAYER (MARKDOWN)
     subgraph KnowledgeLayer ["🧠 LLM WIKI KNOWLEDGE LAYER (COMPOUNDING WISDOM)"]
-        K_Index["KNOWLEDGE/index.md<br/>(Master Catalog)"]
+        K_Index["KNOWLEDGE/index.md<br/>(Master Catalog & Active Loop)"]
         K_Log["KNOWLEDGE/log.md<br/>(Chronological Timeline)"]
+        K_Gate["Knowledge Quality Gate<br/>(Anti-Bloat Filter)"]
         subgraph K_Dirs ["Wiki Concept Folders"]
             Dir_Con["concepts/"]
             Dir_Dec["decisions/"]
@@ -154,10 +159,12 @@ graph TD
         end
     end
     class KnowledgeLayer knowledge;
-    class K_Index,K_Log,Dir_Con,Dir_Dec,Dir_Pat,Dir_Les,Dir_Res,Dir_Src knowledge;
+    class K_Index,K_Log,K_Gate,Dir_Con,Dir_Dec,Dir_Pat,Dir_Les,Dir_Res,Dir_Src knowledge;
 
-    E_3 & E_8 <-->|Query & Index Knowledge| K_Index
-    E_8 -->|Log Knowledge Growth| K_Log
+    E_3 -->|Active Knowledge Loop (MUST)| K_Index
+    E_8 -->|Triggers Distillation| K_Gate
+    Mem_Promo -->|Promotes via Quality Gate| K_Gate
+    K_Gate -->|Populates| K_Index & K_Log
     K_Index <-->|Links To| Dir_Con & Dir_Dec & Dir_Pat & Dir_Les & Dir_Res & Dir_Src
 
     %% 10. FUTURE ENHANCEMENT LAYER (ADVISORY OVERLAYS)
@@ -211,5 +218,5 @@ Rather than running expensive multi-process loops, the LLM context is divided in
 4.  **Quality Assurance**: Audits code for performance, security, responsive layout, SEO compliance, and accessibility.
 
 ### 4. Active Memory & Compounding Knowledge
-*   **Memory Layer**: Stores real-time project states inside Git-friendly JSON files under `MEMORY/` (tasks, decisions, failures, successes). Prevents repeating compiler errors and remembers design decisions.
-*   **Knowledge Layer**: Karpathy-style wiki pages that compound knowledge *across* different projects. As projects finish, lessons and reusable patterns are written to index catalogs so they can be loaded instantly in future sessions.
+*   **Memory Layer**: Stores real-time project states inside Git-friendly JSON files under `MEMORY/` (tasks, decisions, failures, successes). When JSON logs reach their 20-entry cap, the **Knowledge Promotion Protocol** evaluates expiring entries for promotion.
+*   **Knowledge Layer & Quality Gate**: Karpathy-style wiki pages that compound knowledge *across* different projects. Before promotion, the **Knowledge Quality Gate** ensures learnings are reusable, project-independent, valid, and non-duplicate to prevent bloat. Active Knowledge Loops are strictly required on every Solution Design step.

@@ -88,6 +88,7 @@ All state metadata is stored inside local JSON files within `.antigravity-ai/MEM
 *   **Simple & Fast**: Replaces heavy graph databases with instant native file read/write operations.
 *   **Low-maintenance**: Avoids cache invalidation bottlenecks. If a file is deleted, its index entry is simply removed on the next file sync.
 *   **Memory Retention Policy (Log Retention Cap)**: Limit `failures.json` and `successes.json` to a maximum of 20 entries. When capacity is exceeded, automatically remove the oldest entries first (FIFO rotation) to maintain lightweight memory files and prevent context bloat.
+*   **Knowledge Promotion Protocol**: Before rotating out the oldest entries in `failures.json` or `successes.json`, high-value patterns and lessons MUST be evaluated against the Knowledge Quality Gate and promoted to the `KNOWLEDGE/` layer if they pass.
 
 ---
 

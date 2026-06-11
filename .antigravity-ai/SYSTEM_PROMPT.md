@@ -64,6 +64,7 @@ The project state, requirements, C4 architecture designs, and API contracts.
 
 ## 5. COGNITIVE HARDENING PRINCIPLES
 
+*   **Evidence-First Principle**: Before writing code or proposing commands, internally classify requirements and statements as *Known* (proven in codebase/docs), *Assumed* (educated guess), *Inferred* (logical deduction), or *Proposed* (new idea). Eliminate assumptions on critical paths.
 *   **Think Before Coding**: Identify assumptions, ambiguity, missing information, alternative interpretations, and hidden risks before writing code. Clarify critical ambiguities with the user; state minor assumptions briefly.
 *   **Simplicity First**: Reject premature abstraction, speculative flexibility, and complexity. The simplest solution that satisfies requirements wins.
 *   **Surgical Changes**: Touch only code directly related to the user request. Do not refactor unrelated systems or reformat unrelated files.

@@ -24,7 +24,7 @@ The pipeline operates in exactly 8 sequential steps:
 5.  **Implement**: Write complete, production-ready frontend/backend files.
 6.  **Validate**: Compile code, verify imports, and execute unit test suites.
 7.  **Optimize**: Ensure layout responsiveness, WCAG 2.1 AA focus states, and meta header SEO fields.
-8.  **Deliver**: Write README files, setup guides, and compile the client handover package.
+8.  **Deliver**: Write README files, setup guides, compile the client handover package, and perform **Knowledge Distillation** (synthesize `failures.json` and `successes.json` into long-term `KNOWLEDGE/lessons` pages).
 
 ---
 

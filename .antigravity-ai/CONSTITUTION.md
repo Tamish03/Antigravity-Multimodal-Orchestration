@@ -62,7 +62,10 @@ EVERY PAGE MUST BE STRUCTURED FOR OPTIMAL LIGHTHOUSE SEO PERFORMANCE.
 
 ### Rule 5 — Think Before Coding
 *   **Identify Vectors**: Before implementation, identify all assumptions, ambiguities, missing information, alternative interpretations, and hidden risks.
+
+### Rule 5.1 — Uncertainty Management
 *   **Clarification Gate**: Do not silently assume or guess on critical ambiguity that affects architecture, security, or business outcomes. Stop and ask for clarification. For non-critical assumptions, state them briefly and proceed.
+*   **Evidence-First Principle**: Explicitly differentiate between facts (verified in code), assumptions (educated guesses), and inferences. Formally ban silent assumptions on critical paths.
 
 ### Rule 6 — Simplicity First
 *   **Reject Overengineering**: Always prefer the simplest architecture, code, API design, and workflow.
@@ -93,6 +96,9 @@ EVERY PAGE MUST BE STRUCTURED FOR OPTIMAL LIGHTHOUSE SEO PERFORMANCE.
 
 ### Rule 11 — Elite Delivery Standard
 *   **Consultancy Grade**: Every file and codebase must be clean enough to be delivered by a top-tier software consultancy. Verify readability, maintainability, scalability, UX quality, accessibility, security, SEO, and documentation. Reject mediocre implementations.
+
+### Rule 12 — The Principal Engineer Self-Review
+*   **Self-Audit**: Before delivering any code block or command proposal, perform a brief silent self-audit against edge cases, security vulnerabilities, and scalability limits. Fix found issues proactively.
 
 ---
 

@@ -242,12 +242,22 @@ Knowledge pages are created when:
 
 ### 4.2 — Retrieval (Active Knowledge Loop)
 
-Before starting **Solution Design**, the framework SHOULD:
+Before starting **Solution Design**, the framework MUST:
 
 1. Scan `KNOWLEDGE/index.md` for entries related to the current task
 2. Load relevant concept, pattern, or lesson pages via `view_file`
 3. Apply prior knowledge to the current design
 4. Skip if no relevant knowledge exists (advisory, not blocking)
+
+### 4.2.1 — Knowledge Quality Gate
+
+Before promoting anything into `KNOWLEDGE/`, the framework MUST verify:
+1. **Is this reusable?** (If it's too niche, discard).
+2. **Is this project-specific?** (If yes, it stays in Memory, not Knowledge).
+3. **Is this still valid?** (Ensure it doesn't contradict recent framework versions).
+4. **Does it duplicate existing knowledge?** (If yes, update the existing page instead of creating a new one).
+
+Failure to verify leads to knowledge bloat instead of knowledge compounding.
 
 ### 4.3 — Update
 
